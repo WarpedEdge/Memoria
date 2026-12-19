@@ -101,16 +101,16 @@ public class UIKeyTrigger : MonoBehaviour
         }
         return (key != Control.Cancel || !PersistenSingleton<UIManager>.Instance.Dialogs.GetChoiceDialog()) &&
                (PersistenSingleton<UIManager>.Instance.State != UIManager.UIState.WorldHUD ||
-                 !PersistenSingleton<UIManager>.Instance.Booster.IsSliderActive && (key != Control.Confirm || !UnityXInput.Input.GetMouseButtonDown(0) || UICamera.selectedObject != UIManager.World.RotationLockButtonGameObject && UICamera.selectedObject != UIManager.World.PerspectiveButtonGameObject) && (key != Control.Confirm || !UnityXInput.Input.GetMouseButtonDown(0) || UICamera.selectedObject != gameObject)) &&
+                 !PersistenSingleton<UIManager>.Instance.Booster.IsSliderActive && (key != Control.Confirm || !GetGameMouseDown(0) || UICamera.selectedObject != UIManager.World.RotationLockButtonGameObject && UICamera.selectedObject != UIManager.World.PerspectiveButtonGameObject) && (key != Control.Confirm || !GetGameMouseDown(0) || UICamera.selectedObject != gameObject)) &&
                (PersistenSingleton<HonoInputManager>.Instance.IsInput(key) || lazyKeyCommand == key ||
-                 key == Control.Confirm && UnityXInput.Input.GetMouseButtonDown(0) && EventHUD.CurrentHUD == MinigameHUD.None && PersistenSingleton<UIManager>.Instance.State != UIManager.UIState.EndGame && PersistenSingleton<UIManager>.Instance.Dialogs.GetChoiceDialog() == null && lazyKeyCommand == Control.None && !Configuration.Control.DisableMouseInFields);
+                 key == Control.Confirm && GetGameMouseDown(0) && EventHUD.CurrentHUD == MinigameHUD.None && PersistenSingleton<UIManager>.Instance.State != UIManager.UIState.EndGame && PersistenSingleton<UIManager>.Instance.Dialogs.GetChoiceDialog() == null && lazyKeyCommand == Control.None && !Configuration.Control.DisableMouseInFields);
     }
 
     public Boolean GetKeyTrigger(Control key)
     {
         if (PersistenSingleton<UIManager>.Instance.State != UIManager.UIState.FieldHUD && PersistenSingleton<UIManager>.Instance.State != UIManager.UIState.WorldHUD && PersistenSingleton<UIManager>.Instance.State != UIManager.UIState.BattleHUD && PersistenSingleton<UIManager>.Instance.State != UIManager.UIState.QuadMistBattle && PersistenSingleton<UIManager>.Instance.State != UIManager.UIState.Title && PersistenSingleton<UIManager>.Instance.UnityScene != UIManager.Scene.EndGame)
             return false;
-        if (UnityXInput.Input.GetMouseButtonDown(0) || UnityXInput.Input.GetMouseButtonDown(1) || UnityXInput.Input.GetMouseButtonDown(2))
+        if (GetGameMouseDown(0) || GetGameMouseDown(1) || GetGameMouseDown(2))
         {
             if (key != Control.Left && key != Control.Right && key != Control.Up && key != Control.Down && PersistenSingleton<HonoInputManager>.Instance.IsInputUp(key))
                 return true;
@@ -123,6 +123,11 @@ public class UIKeyTrigger : MonoBehaviour
             return false;
         ResetKeyCode();
         return true;
+    }
+
+    private static Boolean GetGameMouseDown(Int32 button)
+    {
+        return HonoInputManager.InputScript?.AllowGameMouse() != false && UnityXInput.Input.GetMouseButtonDown(button);
     }
 
     private void Update()
@@ -570,6 +575,9 @@ public class UIKeyTrigger : MonoBehaviour
 
     private Boolean HandleMenuControlKeyPressCustomInput(GameObject activeButton = null)
     {
+        if (HonoInputManager.InputScript?.IsOverlayFocused() == true)
+            return false;
+
         IsShiftKeyPressed = ShiftKey;
 
         UIScene sceneFromState = PersistenSingleton<UIManager>.Instance.GetSceneFromState(PersistenSingleton<UIManager>.Instance.State);

@@ -885,8 +885,14 @@ public class HonoInputManager : PersistenSingleton<HonoInputManager>
         }
     }
 
+    // This is set by the ScriptsLoader and is null when no mod uses it.
+    public static IOverloadInputScript InputScript;
+
     public Boolean IsInput(Control index)
     {
+        Boolean? modState = HonoInputManager.InputScript?.OverrideInput(index, 0);
+        if (modState.HasValue)
+            return modState.Value;
         Int32 indexInt = (Int32)index;
         if (indexInt >= this.KeyName.Length || indexInt < 0)
             return this.GetDirectionKey(index);
@@ -897,6 +903,9 @@ public class HonoInputManager : PersistenSingleton<HonoInputManager>
 
     public Boolean IsInputDown(Control index)
     {
+        Boolean? modState = HonoInputManager.InputScript?.OverrideInput(index, 1);
+        if (modState.HasValue)
+            return modState.Value;
         Int32 indexInt = (Int32)index;
         if (indexInt >= this.KeyName.Length || index < 0)
             return this.GetDirectionKeyDown(index);
@@ -907,6 +916,9 @@ public class HonoInputManager : PersistenSingleton<HonoInputManager>
 
     public Boolean IsInputUp(Control index)
     {
+        Boolean? modState = HonoInputManager.InputScript?.OverrideInput(index, -1);
+        if (modState.HasValue)
+            return modState.Value;
         Int32 indexInt = (Int32)index;
         if (indexInt >= this.KeyName.Length || indexInt < 0)
             return this.GetDirectionKeyUp(index);

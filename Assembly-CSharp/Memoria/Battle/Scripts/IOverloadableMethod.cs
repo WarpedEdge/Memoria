@@ -80,4 +80,20 @@ namespace Memoria
         /// <summary>Called to initialize the voice acting battle script (subscribe to BattleVoice events there)</summary>
         public void Initialize();
     }
+
+    public interface IOverloadInputScript
+    {
+        /// <summary>Override the state of a button (typically to choose which controller drives the game): "edge" is 0 (held), 1 (pressed) or -1 (released)</summary>
+        /// <returns>The button's state, or null to keep the game's reading</returns>
+        public Boolean? OverrideInput(Control control, Int32 edge);
+
+        /// <returns>Whether the mouse can hover and click the UI</returns>
+        public Boolean AllowUIMouse();
+
+        /// <returns>Whether mouse clicks can confirm or move the player</returns>
+        public Boolean AllowGameMouse();
+
+        /// <returns>Whether a mod overlay has the focus, so the game's menus ignore their keys</returns>
+        public Boolean IsOverlayFocused();
+    }
 }

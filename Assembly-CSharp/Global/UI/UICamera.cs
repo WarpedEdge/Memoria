@@ -1163,6 +1163,9 @@ public class UICamera : MonoBehaviour
 
     public void ProcessMouse()
     {
+        if (HonoInputManager.InputScript?.AllowUIMouse() == false)
+            return;
+
         if (SceneDirector.IsBattleScene() ? Configuration.Control.DisableMouseInBattles : Configuration.Control.DisableMouseForMenus)
             return;
         Boolean isClicking = false;

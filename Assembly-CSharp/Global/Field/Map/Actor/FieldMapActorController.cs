@@ -1731,7 +1731,7 @@ public partial class FieldMapActorController : HonoBehavior
 
     private void CheckPosInProjectedWalkMesh()
     {
-        if (Configuration.Control.DisableMouseInFields)
+        if (Configuration.Control.DisableMouseInFields || HonoInputManager.InputScript?.AllowGameMouse() == false)
             return;
         if ((this.charFlags & 1) == 0)
             return;
