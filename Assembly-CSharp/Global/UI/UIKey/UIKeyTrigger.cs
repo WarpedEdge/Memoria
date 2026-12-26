@@ -575,10 +575,10 @@ public class UIKeyTrigger : MonoBehaviour
 
     private Boolean HandleMenuControlKeyPressCustomInput(GameObject activeButton = null)
     {
+        IsShiftKeyPressed = ShiftKey;
+
         if (HonoInputManager.InputScript?.IsOverlayFocused() == true)
             return false;
-
-        IsShiftKeyPressed = ShiftKey;
 
         UIScene sceneFromState = PersistenSingleton<UIManager>.Instance.GetSceneFromState(PersistenSingleton<UIManager>.Instance.State);
         Boolean battelAutoConfirm = Configuration.Control.BattleAutoConfirm && (UIManager.Instance.State == UIManager.UIState.BattleHUD || UIManager.Instance.State == UIManager.UIState.BattleResult);
